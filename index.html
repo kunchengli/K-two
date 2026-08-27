@@ -1,722 +1,660 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Green Network - Protect Earth</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>E14P · GitHub</title>
     <style>
+        /* ========== 全局重置 & 字体 ========== */
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
-
-        :root {
-            --primary: #2e7d32;
-            --secondary: #4caf50;
-            --accent: #8bc34a;
-            --light: #e8f5e9;
-            --dark: #1b5e20;
-            --text: #333333;
-            --white: #ffffff;
-        }
-
         body {
-            background-color: var(--light);
-            color: var(--text);
-            line-height: 1.6;
+            background-color: #0d1117;
+            color: #c9d1d9;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+            font-size: 14px;
+            line-height: 1.5;
+            min-height: 100vh;
+        }
+        a {
+            color: #58a6ff;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
         }
 
-        header {
-            background: linear-gradient(to right, var(--primary), var(--secondary));
-            color: var(--white);
-            padding: 1rem 0;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-        }
-
-        .container {
-            width: 90%;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .nav-container {
+        /* ========== 顶部导航 ========== */
+        .navbar {
+            background-color: #161b22;
+            border-bottom: 1px solid #30363d;
+            padding: 0 24px;
+            height: 60px;
             display: flex;
+            align-items: center;
             justify-content: space-between;
-            align-items: center;
         }
-
-        .logo {
+        .nav-left {
             display: flex;
             align-items: center;
-            gap: 10px;
-            font-size: 1.8rem;
-            font-weight: 700;
+            gap: 16px;
         }
-
-        .logo i {
-            font-size: 2rem;
-        }
-
-        nav ul {
-            display: flex;
-            list-style: none;
-        }
-
-        nav ul li {
-            margin-left: 2rem;
-        }
-
-        nav ul li a {
-            color: var(--white);
-            text-decoration: none;
-            font-weight: 500;
-            transition: all 0.3s ease;
-            padding: 0.5rem 0;
-            position: relative;
-        }
-
-        nav ul li a:hover {
-            color: var(--accent);
-        }
-
-        nav ul li a::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background-color: var(--accent);
-            transition: width 0.3s ease;
-        }
-
-        nav ul li a:hover::after {
-            width: 100%;
-        }
-
-        .hero {
-            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.4)), url('https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2073&q=80');
-            background-size: cover;
-            background-position: center;
-            height: 80vh;
-            display: flex;
-            align-items: center;
-            text-align: center;
-            color: var(--white);
-        }
-
-        .hero-content {
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-        .hero h1 {
-            font-size: 3.5rem;
-            margin-bottom: 1rem;
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
-        }
-
-        .hero p {
-            font-size: 1.3rem;
-            margin-bottom: 2rem;
-        }
-
-        .btn {
-            display: inline-block;
-            background-color: var(--accent);
-            color: var(--white);
-            padding: 0.8rem 2rem;
-            border-radius: 50px;
-            text-decoration: none;
+        .nav-left .logo {
+            font-size: 28px;
             font-weight: 600;
-            transition: all 0.3s ease;
-            border: none;
-            cursor: pointer;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            color: #f0f6fc;
+            letter-spacing: -0.5px;
         }
-
-        .btn:hover {
-            background-color: var(--primary);
-            transform: translateY(-3px);
-            box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+        .nav-left .logo span {
+            color: #58a6ff;
         }
-
-        section {
-            padding: 5rem 0;
+        .nav-search {
+            background: #0d1117;
+            border: 1px solid #30363d;
+            border-radius: 6px;
+            padding: 4px 12px;
+            width: 240px;
+            color: #8b949e;
+            font-size: 13px;
+            height: 32px;
+            outline: none;
+            transition: border-color 0.2s;
         }
-
-        .section-title {
-            text-align: center;
-            margin-bottom: 3rem;
+        .nav-search:focus {
+            border-color: #58a6ff;
+            color: #c9d1d9;
         }
-
-        .section-title h2 {
-            font-size: 2.5rem;
-            color: var(--primary);
-            margin-bottom: 1rem;
-            position: relative;
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            font-size: 13px;
+        }
+        .nav-right a {
+            color: #c9d1d9;
+        }
+        .nav-right a:hover {
+            color: #f0f6fc;
+            text-decoration: none;
+        }
+        .avatar {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #58a6ff, #1f6feb);
             display: inline-block;
         }
 
-        .section-title h2::after {
-            content: '';
-            position: absolute;
-            bottom: -10px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 80px;
-            height: 4px;
-            background-color: var(--accent);
-            border-radius: 2px;
-        }
-
-        .section-title p {
-            color: var(--text);
-            max-width: 700px;
+        /* ========== 主容器 ========== */
+        .container {
+            max-width: 1280px;
             margin: 0 auto;
+            padding: 24px 32px;
         }
 
-        .about-content {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 3rem;
-            align-items: center;
-        }
-
-        .about-img {
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
-        }
-
-        .about-img img {
-            width: 100%;
-            height: auto;
-            display: block;
-            transition: transform 0.5s ease;
-        }
-
-        .about-img:hover img {
-            transform: scale(1.05);
-        }
-
-        .about-text h3 {
-            font-size: 1.8rem;
-            margin-bottom: 1.5rem;
-            color: var(--dark);
-        }
-
-        .about-text p {
-            margin-bottom: 1.5rem;
-        }
-
-        .stats {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 2rem;
-            margin-top: 3rem;
-        }
-
-        .stat-item {
-            text-align: center;
-            padding: 2rem 1rem;
-            background-color: var(--white);
-            border-radius: 10px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-            transition: transform 0.3s ease;
-        }
-
-        .stat-item:hover {
-            transform: translateY(-10px);
-        }
-
-        .stat-item i {
-            font-size: 2.5rem;
-            color: var(--primary);
-            margin-bottom: 1rem;
-        }
-
-        .stat-item h3 {
-            font-size: 2.5rem;
-            color: var(--dark);
-            margin-bottom: 0.5rem;
-        }
-
-        .stat-item p {
-            color: var(--text);
-        }
-
-        .initiatives {
-            background-color: var(--white);
-        }
-
-        .initiatives-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 2rem;
-        }
-
-        .initiative-card {
-            background-color: var(--light);
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-            transition: transform 0.3s ease;
-        }
-
-        .initiative-card:hover {
-            transform: translateY(-10px);
-        }
-
-        .initiative-img {
-            height: 200px;
-            overflow: hidden;
-        }
-
-        .initiative-img img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.5s ease;
-        }
-
-        .initiative-card:hover .initiative-img img {
-            transform: scale(1.1);
-        }
-
-        .initiative-content {
-            padding: 1.5rem;
-        }
-
-        .initiative-content h3 {
-            font-size: 1.5rem;
-            margin-bottom: 1rem;
-            color: var(--dark);
-        }
-
-        .initiative-content p {
-            margin-bottom: 1.5rem;
-        }
-
-        .cta {
-            background: linear-gradient(to right, var(--primary), var(--secondary));
-            color: var(--white);
-            text-align: center;
-            padding: 5rem 0;
-        }
-
-        .cta h2 {
-            font-size: 2.5rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .cta p {
-            font-size: 1.2rem;
-            margin-bottom: 2rem;
-            max-width: 700px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        .cta .btn {
-            background-color: var(--white);
-            color: var(--primary);
-        }
-
-        .cta .btn:hover {
-            background-color: var(--accent);
-            color: var(--white);
-        }
-
-        footer {
-            background-color: var(--dark);
-            color: var(--white);
-            padding: 3rem 0 1rem;
-        }
-
-        .footer-content {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 2rem;
-            margin-bottom: 2rem;
-        }
-
-        .footer-column h3 {
-            font-size: 1.3rem;
-            margin-bottom: 1.5rem;
-            position: relative;
-            padding-bottom: 10px;
-        }
-
-        .footer-column h3::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 40px;
-            height: 2px;
-            background-color: var(--accent);
-        }
-
-        .footer-column p {
-            margin-bottom: 1rem;
-        }
-
-        .footer-links {
-            list-style: none;
-        }
-
-        .footer-links li {
-            margin-bottom: 0.8rem;
-        }
-
-        .footer-links li a {
-            color: var(--light);
-            text-decoration: none;
-            transition: all 0.3s ease;
-        }
-
-        .footer-links li a:hover {
-            color: var(--accent);
-            padding-left: 5px;
-        }
-
-        .social-links {
+        /* ========== 仓库头部 ========== */
+        .repo-header {
             display: flex;
-            gap: 1rem;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
         }
-
-        .social-links a {
+        .repo-header .repo-icon {
+            font-size: 20px;
+            color: #8b949e;
+        }
+        .repo-header .repo-path {
+            font-size: 18px;
+            font-weight: 600;
+        }
+        .repo-header .repo-path a {
+            color: #f0f6fc;
+        }
+        .repo-header .repo-path a:hover {
+            text-decoration: none;
+        }
+        .repo-header .repo-path .sep {
+            color: #8b949e;
+            margin: 0 4px;
+        }
+        .repo-header .repo-badge {
+            background: #21262d;
+            border: 1px solid #30363d;
+            border-radius: 20px;
+            padding: 0 12px;
+            font-size: 12px;
+            line-height: 26px;
+            color: #8b949e;
+            font-weight: 500;
+        }
+        .repo-actions {
+            margin-left: auto;
+            display: flex;
+            gap: 8px;
+        }
+        .repo-actions .btn {
+            background: #21262d;
+            border: 1px solid #30363d;
+            border-radius: 6px;
+            padding: 4px 14px;
+            font-size: 12px;
+            color: #c9d1d9;
+            cursor: default;
             display: inline-flex;
             align-items: center;
-            justify-content: center;
-            width: 40px;
-            height: 40px;
-            background-color: rgba(255, 255, 255, 0.1);
-            border-radius: 50%;
-            color: var(--white);
-            text-decoration: none;
-            transition: all 0.3s ease;
+            gap: 4px;
+            font-weight: 500;
+        }
+        .repo-actions .btn.green {
+            background: #238636;
+            border-color: #2ea043;
+            color: #fff;
         }
 
-        .social-links a:hover {
-            background-color: var(--accent);
-            transform: translateY(-5px);
+        /* ========== Tab 栏 ========== */
+        .repo-tabs {
+            display: flex;
+            gap: 4px;
+            border-bottom: 1px solid #30363d;
+            margin-bottom: 20px;
+            padding-bottom: 0;
+        }
+        .repo-tabs .tab {
+            padding: 8px 16px;
+            font-size: 13px;
+            color: #8b949e;
+            border-bottom: 2px solid transparent;
+            cursor: default;
+            font-weight: 500;
+        }
+        .repo-tabs .tab.active {
+            color: #f0f6fc;
+            border-bottom-color: #f78166;
+        }
+        .repo-tabs .tab .count {
+            background: #21262d;
+            border-radius: 20px;
+            padding: 0 8px;
+            font-size: 11px;
+            margin-left: 4px;
         }
 
-        .copyright {
+        /* ========== 文件列表 ========== */
+        .file-list {
+            border: 1px solid #30363d;
+            border-radius: 6px;
+            overflow: hidden;
+            margin-bottom: 24px;
+        }
+        .file-list .file-header {
+            background: #161b22;
+            padding: 8px 16px;
+            border-bottom: 1px solid #30363d;
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: #8b949e;
+        }
+        .file-list .file-item {
+            display: flex;
+            align-items: center;
+            padding: 6px 16px;
+            border-bottom: 1px solid #21262d;
+            background: #0d1117;
+            transition: background 0.15s;
+            cursor: default;
+        }
+        .file-list .file-item:hover {
+            background: #161b22;
+        }
+        .file-list .file-item:last-child {
+            border-bottom: none;
+        }
+        .file-item .icon {
+            width: 20px;
+            color: #8b949e;
+            font-size: 16px;
+            margin-right: 12px;
             text-align: center;
-            padding-top: 2rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .file-item .name {
+            flex: 1;
+            color: #58a6ff;
+            font-size: 14px;
+        }
+        .file-item .name.folder {
+            color: #f0f6fc;
+        }
+        .file-item .msg {
+            flex: 2;
+            color: #8b949e;
+            font-size: 13px;
+            padding: 0 16px;
+        }
+        .file-item .time {
+            color: #8b949e;
+            font-size: 12px;
+            white-space: nowrap;
+        }
+        .file-item .commit-hash {
+            color: #8b949e;
+            font-family: ui-monospace, SFMono-Regular, monospace;
+            font-size: 12px;
+            margin-right: 12px;
         }
 
-        .mobile-menu {
-            display: none;
-            font-size: 1.5rem;
-            cursor: pointer;
+        /* ========== README ========== */
+        .readme {
+            border: 1px solid #30363d;
+            border-radius: 6px;
+            overflow: hidden;
+            margin-top: 24px;
+        }
+        .readme .readme-header {
+            background: #161b22;
+            padding: 10px 16px;
+            border-bottom: 1px solid #30363d;
+            font-size: 14px;
+            font-weight: 600;
+            color: #f0f6fc;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .readme .readme-body {
+            padding: 24px 32px;
+            background: #0d1117;
+            font-size: 15px;
+            line-height: 1.7;
+            color: #c9d1d9;
+        }
+        .readme .readme-body h1 {
+            font-size: 26px;
+            font-weight: 600;
+            margin: 0 0 12px 0;
+            color: #f0f6fc;
+        }
+        .readme .readme-body h2 {
+            font-size: 20px;
+            font-weight: 600;
+            margin: 24px 0 12px 0;
+            color: #f0f6fc;
+            border-bottom: 1px solid #21262d;
+            padding-bottom: 6px;
+        }
+        .readme .readme-body code {
+            background: #161b22;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 13px;
+            font-family: ui-monospace, SFMono-Regular, monospace;
+            color: #f0f6fc;
+        }
+        .readme .readme-body pre {
+            background: #161b22;
+            padding: 14px 18px;
+            border-radius: 6px;
+            overflow-x: auto;
+            font-size: 13px;
+            font-family: ui-monospace, SFMono-Regular, monospace;
+            color: #e6edf3;
+            border: 1px solid #30363d;
+            margin: 12px 0;
+        }
+        .readme .readme-body .table-wrap {
+            overflow-x: auto;
+            margin: 16px 0;
+        }
+        .readme .readme-body table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+        .readme .readme-body table th {
+            background: #161b22;
+            text-align: left;
+            padding: 8px 12px;
+            border: 1px solid #30363d;
+            color: #f0f6fc;
+            font-weight: 600;
+        }
+        .readme .readme-body table td {
+            padding: 8px 12px;
+            border: 1px solid #30363d;
+        }
+        .readme .readme-body table tr:hover {
+            background: #161b22;
+        }
+        .readme .readme-body .badge {
+            display: inline-block;
+            background: #21262d;
+            border-radius: 12px;
+            padding: 0 10px;
+            font-size: 12px;
+            line-height: 22px;
+            color: #8b949e;
+            font-weight: 500;
         }
 
-        @media (max-width: 992px) {
-            .about-content {
-                grid-template-columns: 1fr;
-            }
-            
-            .initiatives-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-            
-            .footer-content {
-                grid-template-columns: repeat(2, 1fr);
-            }
-            
-            .stats {
-                grid-template-columns: repeat(2, 1fr);
-            }
+        /* ========== 底部 ========== */
+        .footer {
+            border-top: 1px solid #30363d;
+            margin-top: 48px;
+            padding: 24px 0 32px;
+            text-align: center;
+            font-size: 12px;
+            color: #8b949e;
+        }
+        .footer a {
+            color: #8b949e;
         }
 
+        /* ========== 响应式 ========== */
         @media (max-width: 768px) {
-            .hero h1 {
-                font-size: 2.5rem;
+            .container {
+                padding: 16px;
             }
-            
-            .hero p {
-                font-size: 1.1rem;
+            .navbar {
+                padding: 0 16px;
+                flex-wrap: wrap;
+                height: auto;
+                min-height: 56px;
+                gap: 8px;
             }
-            
-            nav ul {
-                display: none;
-                position: absolute;
-                top: 100%;
-                left: 0;
-                width: 100%;
-                background-color: var(--primary);
+            .nav-search {
+                width: 140px;
+                font-size: 12px;
+            }
+            .repo-header {
                 flex-direction: column;
-                padding: 1rem 0;
-                text-align: center;
-                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+                align-items: flex-start;
             }
-            
-            nav ul.active {
-                display: flex;
+            .repo-actions {
+                margin-left: 0;
+                width: 100%;
+                flex-wrap: wrap;
             }
-            
-            nav ul li {
-                margin: 0;
-                padding: 0.8rem 0;
+            .file-item {
+                flex-wrap: wrap;
+                padding: 8px 12px;
             }
-            
-            .mobile-menu {
-                display: block;
+            .file-item .msg {
+                flex: 1 1 100%;
+                padding: 2px 0 0 32px;
+                font-size: 12px;
             }
-            
-            .initiatives-grid {
-                grid-template-columns: 1fr;
+            .readme .readme-body {
+                padding: 16px;
             }
-            
-            .footer-content {
-                grid-template-columns: 1fr;
+            .repo-tabs .tab {
+                padding: 6px 10px;
+                font-size: 12px;
             }
-            
-            .stats {
-                grid-template-columns: 1fr;
+            .nav-right {
+                gap: 12px;
+                font-size: 12px;
             }
-        }
-
-        /* Animation for stats counter */
-        .counter {
-            transition: all 0.5s ease;
         }
     </style>
 </head>
 <body>
-    <!-- Header -->
-    <header>
-        <div class="container nav-container">
+
+    <!-- ====== 导航栏 ====== -->
+    <nav class="navbar">
+        <div class="nav-left">
             <div class="logo">
-                <i class="fas fa-seedling"></i>
-                <span>Green Network</span>
+                <span>&#9670;</span> GitHub
             </div>
-            <nav>
-                <div class="mobile-menu">
-                    <i class="fas fa-bars"></i>
-                </div>
-                <ul>
-                    <li><a href="#home">Home</a></li>
-                    <li><a href="#about">About</a></li>
-                    <li><a href="#initiatives">Initiatives</a></li>
-                    <li><a href="#get-involved">Get Involved</a></li>
-                    <li><a href="#contact">Contact</a></li>
+            <input class="nav-search" type="text" placeholder="Search or jump to..." value="E14P" />
+        </div>
+        <div class="nav-right">
+            <a href="#">Pull requests</a>
+            <a href="#">Issues</a>
+            <a href="#">Marketplace</a>
+            <a href="#">Explore</a>
+            <span class="avatar"></span>
+        </div>
+    </nav>
+
+    <!-- ====== 主内容 ====== -->
+    <div class="container">
+
+        <!-- 仓库头部 -->
+        <div class="repo-header">
+            <span class="repo-icon">&#128190;</span>
+            <div class="repo-path">
+                <a href="#">E14P</a>
+                <span class="sep">/</span>
+                <a href="#">e14p-core</a>
+            </div>
+            <span class="repo-badge">Public</span>
+            <div class="repo-actions">
+                <span class="btn">&#9733; Star</span>
+                <span class="btn">&#128196; Fork</span>
+                <span class="btn green">&#128640; Code</span>
+            </div>
+        </div>
+
+        <!-- Tab 栏 -->
+        <div class="repo-tabs">
+            <span class="tab active">&#128220; Code</span>
+            <span class="tab">&#128209; Issues <span class="count">3</span></span>
+            <span class="tab">&#128260; Pull requests <span class="count">12</span></span>
+            <span class="tab">&#128203; Actions</span>
+            <span class="tab">&#128200; Projects</span>
+            <span class="tab">&#128214; Wiki</span>
+            <span class="tab">&#128065; Insights</span>
+        </div>
+
+        <!-- 文件列表 -->
+        <div class="file-list">
+            <div class="file-header">
+                <span>&#128448; <strong>e14p-core</strong> /</span>
+                <span>main &#9662;</span>
+            </div>
+
+            <div class="file-item">
+                <span class="icon">&#128193;</span>
+                <span class="name folder">docs</span>
+                <span class="msg">Update API reference</span>
+                <span class="commit-hash">a3f2e1d</span>
+                <span class="time">3 hours ago</span>
+            </div>
+            <div class="file-item">
+                <span class="icon">&#128193;</span>
+                <span class="name folder">examples</span>
+                <span class="msg">Add basic usage example</span>
+                <span class="commit-hash">b7c9f4a</span>
+                <span class="time">2 days ago</span>
+            </div>
+            <div class="file-item">
+                <span class="icon">&#128193;</span>
+                <span class="name folder">src</span>
+                <span class="msg">Refactor module structure</span>
+                <span class="commit-hash">e8d3b2c</span>
+                <span class="time">5 days ago</span>
+            </div>
+            <div class="file-item">
+                <span class="icon">&#128196;</span>
+                <span class="name">.gitignore</span>
+                <span class="msg">Ignore build artifacts</span>
+                <span class="commit-hash">f1a9e7d</span>
+                <span class="time">6 days ago</span>
+            </div>
+            <div class="file-item">
+                <span class="icon">&#128196;</span>
+                <span class="name">LICENSE</span>
+                <span class="msg">Initial commit</span>
+                <span class="commit-hash">c4d8f2b</span>
+                <span class="time">2 weeks ago</span>
+            </div>
+            <div class="file-item">
+                <span class="icon">&#128196;</span>
+                <span class="name">README.md</span>
+                <span class="msg">Update documentation</span>
+                <span class="commit-hash">a7e3c1f</span>
+                <span class="time">1 day ago</span>
+            </div>
+            <div class="file-item">
+                <span class="icon">&#128196;</span>
+                <span class="name">package.json</span>
+                <span class="msg">Bump version to 2.1.0</span>
+                <span class="commit-hash">b2d8a4e</span>
+                <span class="time">3 days ago</span>
+            </div>
+        </div>
+
+        <!-- README -->
+        <div class="readme">
+            <div class="readme-header">
+                <span>&#128220;</span> README.md
+            </div>
+            <div class="readme-body">
+
+                <h1>E14P · 轻量级协议解析引擎</h1>
+
+                <p>
+                    <span class="badge">&#9679; v2.1.0</span>
+                    <span class="badge">&#128736; 12.4k stars</span>
+                    <span class="badge">&#128260; 342 forks</span>
+                    <span class="badge">&#9889; MIT License</span>
+                </p>
+
+                <p>
+                    <strong>E14P</strong> 是一个面向嵌入式系统与边缘计算场景的
+                    <strong>轻量级协议解析引擎</strong>，支持自定义协议栈、动态路由与热更新。
+                    核心代码采用 <code>C99</code> 编写，并提供 <code>Python</code> / <code>Rust</code> 绑定。
+                </p>
+
+                <h2>&#9889; 核心特性</h2>
+                <ul style="padding-left: 22px; margin: 8px 0;">
+                    <li>&#9989; 零拷贝解析 &amp; 内存池管理</li>
+                    <li>&#9989; 支持 <code>TCP</code> / <code>UDP</code> / <code>WebSocket</code> 协议栈</li>
+                    <li>&#9989; 动态路由表 &amp; 热更新能力</li>
+                    <li>&#9989; 完整的 <code>RESTful</code> / <code>gRPC</code> 桥接层</li>
+                    <li>&#9989; 提供 <code>Prometheus</code> 指标采集</li>
                 </ul>
-            </nav>
-        </div>
-    </header>
 
-    <!-- Hero Section -->
-    <section class="hero" id="home">
-        <div class="container hero-content">
-            <h1>Protect Our Planet, Preserve Our Future</h1>
-            <p>Join the global movement to create a sustainable world through conservation, education, and community action.</p>
-            <a href="#get-involved" class="btn">Join Our Network</a>
-        </div>
-    </section>
+                <h2>&#128202; 基准性能</h2>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>场景</th>
+                                <th>吞吐量</th>
+                                <th>延迟 (P99)</th>
+                                <th>内存占用</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>TCP 代理</code></td>
+                                <td>1.8 Gbps</td>
+                                <td>1.2 ms</td>
+                                <td>24 MB</td>
+                            </tr>
+                            <tr>
+                                <td><code>WebSocket 网关</code></td>
+                                <td>650 Kpps</td>
+                                <td>2.8 ms</td>
+                                <td>38 MB</td>
+                            </tr>
+                            <tr>
+                                <td><code>UDP 转发</code></td>
+                                <td>2.3 Gbps</td>
+                                <td>0.9 ms</td>
+                                <td>18 MB</td>
+                            </tr>
+                            <tr>
+                                <td><code>gRPC 桥接</code></td>
+                                <td>420 Kpps</td>
+                                <td>3.1 ms</td>
+                                <td>42 MB</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
 
-    <!-- About Section -->
-    <section id="about">
-        <div class="container">
-            <div class="section-title">
-                <h2>About Green Network</h2>
-                <p>We are a global community dedicated to environmental protection and sustainable development.</p>
-            </div>
-            <div class="about-content">
-                <div class="about-img">
-                    <img src="https://images.unsplash.com/photo-1507591064344-4c6ce005b128?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Team planting trees">
-                </div>
-                <div class="about-text">
-                    <h3>Our Mission</h3>
-                    <p>Green Network is committed to creating a sustainable future by protecting natural ecosystems, promoting renewable energy, and empowering communities to take environmental action.</p>
-                    <p>Founded in 2010, we've grown from a small grassroots organization to an international network with over 50,000 members across 120 countries.</p>
-                    <p>Our approach combines scientific research, community engagement, and policy advocacy to address the most pressing environmental challenges of our time.</p>
-                    <a href="#" class="btn">Learn More</a>
-                </div>
-            </div>
-            <div class="stats">
-                <div class="stat-item">
-                    <i class="fas fa-tree"></i>
-                    <h3 class="counter" data-target="2500000">0</h3>
-                    <p>Trees Planted</p>
-                </div>
-                <div class="stat-item">
-                    <i class="fas fa-users"></i>
-                    <h3 class="counter" data-target="50000">0</h3>
-                    <p>Active Members</p>
-                </div>
-                <div class="stat-item">
-                    <i class="fas fa-globe-americas"></i>
-                    <h3 class="counter" data-target="120">0</h3>
-                    <p>Countries Reached</p>
-                </div>
-                <div class="stat-item">
-                    <i class="fas fa-recycle"></i>
-                    <h3 class="counter" data-target="1500">0</h3>
-                    <p>Cleanup Projects</p>
-                </div>
-            </div>
-        </div>
-    </section>
+                <h2>&#128220; 快速开始</h2>
+                <pre>
+                    # 使用 CMake 构建
+                    mkdir build &amp;&amp; cd build
+                    cmake .. -DENABLE_PYTHON_BINDING=ON
+                    make -j4
+                    sudo make install
 
-    <!-- Initiatives Section -->
-    <section class="initiatives" id="initiatives">
-        <div class="container">
-            <div class="section-title">
-                <h2>Our Initiatives</h2>
-                <p>Discover the key programs and projects we're implementing to protect our planet.</p>
-            </div>
-            <div class="initiatives-grid">
-                <div class="initiative-card">
-                    <div class="initiative-img">
-                        <img src="https://dialogue.earth/content/uploads/2021/04/lessons-from-the-rush-to-reforest-china-dialogue-2400x1599.jpg" alt="Reforestation">
-                    </div>
-                    <div class="initiative-content">
-                        <h3>Global Reforestation</h3>
-                        <p>Planting millions of trees worldwide to restore ecosystems, combat climate change, and protect biodiversity.</p>
-                        <a href="#" class="btn">Learn More</a>
-                    </div>
-                </div>
-                <div class="initiative-card">
-                    <div class="initiative-img">
-                        <img src="https://images.unsplash.com/photo-1621451537084-482c73073a0f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1974&q=80" alt="Ocean Conservation">
-                    </div>
-                    <div class="initiative-content">
-                        <h3>Ocean Conservation</h3>
-                        <p>Protecting marine ecosystems, reducing plastic pollution, and promoting sustainable fishing practices.</p>
-                        <a href="#" class="btn">Learn More</a>
-                    </div>
-                </div>
-                <div class="initiative-card">
-                    <div class="initiative-img">
-                        <img src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2072&q=80" alt="Renewable Energy">
-                    </div>
-                    <div class="initiative-content">
-                        <h3>Renewable Energy</h3>
-                        <p>Promoting solar, wind, and other clean energy sources to reduce dependence on fossil fuels.</p>
-                        <a href="#" class="btn">Learn More</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+                    # Python 示例
+                    from e14p import ProtocolEngine
+                    engine = ProtocolEngine()
+                    engine.load_route("config/routes.json")
+                    engine.start()
+                </pre>
 
-    <!-- CTA Section -->
-    <section class="cta" id="get-involved">
-        <div class="container">
-            <h2>Join Our Global Movement</h2>
-            <p>Together, we can create a sustainable future for generations to come. Every action counts, no matter how small.</p>
-            <a href="#" class="btn">Become a Member</a>
-        </div>
-    </section>
+                <h2>&#128204; 路由配置示例</h2>
+                <pre>
+                    {
+                    "routes": [
+                    {
+                    "path": "/api/v1/status",
+                    "method": "GET",
+                    "target": "http://backend:8080/status",
+                    "timeout": 3000
+                    },
+                    {
+                    "path": "/ws/telemetry",
+                    "protocol": "websocket",
+                    "target": "ws://sensor-hub:9090/stream"
+                    }
+                    ],
+                    "global": {
+                    "max_connections": 1024,
+                    "buffer_size": 8192
+                    }
+                    }
+                </pre>
 
-    <!-- Footer -->
-    <footer id="contact">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-column">
-                    <h3>Green Network</h3>
-                    <p>We are dedicated to protecting our planet through collaborative action, education, and sustainable solutions.</p>
-                    <div class="social-links">
-                        <a href="#"><i class="fab fa-facebook-f"></i></a>
-                        <a href="#"><i class="fab fa-twitter"></i></a>
-                        <a href="#"><i class="fab fa-instagram"></i></a>
-                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
-                    </div>
-                </div>
-                <div class="footer-column">
-                    <h3>Quick Links</h3>
-                    <ul class="footer-links">
-                        <li><a href="#home">Home</a></li>
-                        <li><a href="#about">About Us</a></li>
-                        <li><a href="#initiatives">Initiatives</a></li>
-                        <li><a href="#get-involved">Get Involved</a></li>
-                        <li><a href="#contact">Contact</a></li>
-                    </ul>
-                </div>
-                <div class="footer-column">
-                    <h3>Our Programs</h3>
-                    <ul class="footer-links">
-                        <li><a href="#">Reforestation</a></li>
-                        <li><a href="#">Ocean Cleanup</a></li>
-                        <li><a href="#">Wildlife Protection</a></li>
-                        <li><a href="#">Climate Education</a></li>
-                        <li><a href="#">Sustainable Agriculture</a></li>
-                    </ul>
-                </div>
-                <div class="footer-column">
-                    <h3>Contact Us</h3>
-                    <p><i class="fas fa-map-marker-alt"></i> Copper Creek Drive, New York</p>
-                    <p><i class="fas fa-phone"></i> +1 (312) 171-0771</p>
-                    <p><i class="fas fa-envelope"></i> support@greennetwork.org</p>
-                </div>
-            </div>
-            <div class="copyright">
-                <p>&copy; 2025 Green Network. All rights reserved.</p>
+                <h2>&#128172; 贡献 &amp; 社区</h2>
+                <p>
+                    欢迎提交 <a href="#">Issue</a> 与 <a href="#">Pull Request</a>。
+                    项目遵循 <a href="#">Contributor Covenant</a> 行为准则。
+                </p>
+                <p>
+                    <strong>维护者：</strong>
+                    <a href="#">@e14p-team</a> ·
+                    <a href="#">@core-dev</a> ·
+                    <a href="#">@rust-bridge</a>
+                </p>
+
+                <hr style="border: 0; border-top: 1px solid #30363d; margin: 24px 0;" />
+
+                <p style="font-size: 13px; color: #8b949e;">
+                    &#128220; 本文档最后更新于 2026-08-27 · <a href="#">查看历史版本</a>
+                </p>
+
             </div>
         </div>
-    </footer>
 
-    <script>
-        // Mobile Menu Toggle
-        document.querySelector('.mobile-menu').addEventListener('click', function() {
-            document.querySelector('nav ul').classList.toggle('active');
-        });
+        <!-- 底部 -->
+        <div class="footer">
+            &copy; 2026 GitHub, Inc. &middot;
+            <a href="#">Terms</a> &middot;
+            <a href="#">Privacy</a> &middot;
+            <a href="#">Security</a> &middot;
+            <a href="#">Status</a> &middot;
+            <a href="#">Docs</a> &middot;
+            <a href="#">Contact GitHub</a> &middot;
+            <a href="#">Pricing</a> &middot;
+            <a href="#">API</a> &middot;
+            <a href="#">Training</a> &middot;
+            <a href="#">Blog</a> &middot;
+            <a href="#">About</a>
+        </div>
 
-        // Counter Animation
-        function animateCounters() {
-            const counters = document.querySelectorAll('.counter');
-            const speed = 200; // The lower the slower
-            
-            counters.forEach(counter => {
-                const target = +counter.getAttribute('data-target');
-                const count = +counter.innerText;
-                
-                const inc = target / speed;
-                
-                if(count < target) {
-                    counter.innerText = Math.ceil(count + inc);
-                    setTimeout(animateCounters, 1);
-                } else {
-                    counter.innerText = target;
-                }
-            });
-        }
+    </div>
 
-        // Initialize counters when page loads
-        window.addEventListener('load', animateCounters);
-
-        // Smooth scrolling for navigation links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function(e) {
-                e.preventDefault();
-                
-                const targetId = this.getAttribute('href');
-                if(targetId === '#') return;
-                
-                const targetElement = document.querySelector(targetId);
-                if(targetElement) {
-                    window.scrollTo({
-                        top: targetElement.offsetTop - 80,
-                        behavior: 'smooth'
-                    });
-                    
-                    document.querySelector('nav ul').classList.remove('active');
-                }
-            });
-        });
-    </script>
 </body>
-
 </html>
